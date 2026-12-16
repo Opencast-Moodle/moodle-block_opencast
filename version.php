@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_opencast';
-$plugin->release = 'v4.5-r9';
-$plugin->version = 2025072508;
+$plugin->release = 'v4.5-r10';
+$plugin->version = 2025072509;
 $plugin->requires = 2024100700; // Requires Moodle 4.5+.
 $plugin->maturity = MATURITY_STABLE;
 $plugin->supported = [405, 405];
