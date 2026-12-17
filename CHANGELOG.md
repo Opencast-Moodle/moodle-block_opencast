@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+4.5.9 (2026-12-16)
+------------------
+* [FIX] Check source course capability and series ownership in ACL import (GHSA-4r7w-qxjm-2466)
+* [FIX] Only warn about missing series ID when backup has series data (port of #123)
+
 4.5.8 (2026-07-22)
 ------------------
 * [FIX] version.php
