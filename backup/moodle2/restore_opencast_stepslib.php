@@ -50,6 +50,8 @@ class restore_opencast_block_structure_step extends restore_structure_step {
     private $missingeventids = [];
     /** @var array Series in the backup. */
     private $series = [];
+    /** @var bool Whether the backup contained at least one series entry for ACL import mode. */
+    private $hasseriesdata = false;
     /** @var array True if the ACls were changed. */
     private $aclchanged = [];
     /** @var int Opencast instance id */
@@ -224,7 +226,8 @@ class restore_opencast_block_structure_step extends restore_structure_step {
         // Get apibridge instance, to ensure series validity and edit series mapping.
         $apibridge = apibridge::get_instance($this->ocinstanceid);
 
-        if (isset($data->series)) {
+        if (!empty($data->series)) {
+            $this->hasseriesdata = true;
             foreach ($data->series as $series) {
                 $seriesid = $series['seriesid'];
 
@@ -302,7 +305,10 @@ class restore_opencast_block_structure_step extends restore_structure_step {
             }
 
             if (!$this->series) {
-                notifications::notify_missing_seriesid($courseid);
+                // Only warn if the backup contained series data, a course without series is no error.
+                if ($this->hasseriesdata) {
+                    notifications::notify_missing_seriesid($courseid);
+                }
                 return;
             }
             // The ACL change import process is not successful.
